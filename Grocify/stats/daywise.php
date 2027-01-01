@@ -1,13 +1,14 @@
 <?php
 session_start();
-require '../config/db.php';
-
-$userId = $_SESSION['user_id'];
 
 if (!isset($_SESSION['user_id'])) {
     header("Location: ../auth/login.php");
     exit();
 }
+
+require '../config/db.php';
+
+$userId = $_SESSION['user_id'];
 $sql = "
     SELECT 
         DATE(gl.log_time) AS date,
@@ -86,21 +87,6 @@ $result = $stmt->get_result();
 </main>
 
 <?php include '../partials/footer.php'; ?>
-
-<script>
-    const toggle = document.getElementById('dropdownToggle');
-    const menu = document.getElementById('dropdownMenu');
-
-    toggle.addEventListener('click', () => {
-        menu.classList.toggle('show');
-    });
-
-    window.addEventListener('click', function(e) {
-        if (!toggle.contains(e.target) && !menu.contains(e.target)) {
-            menu.classList.remove('show');
-        }
-    });
-</script>
 
 </body>
 </html>

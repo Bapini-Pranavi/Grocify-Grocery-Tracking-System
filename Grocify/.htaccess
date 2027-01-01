@@ -1,0 +1,7 @@
+# Disable directory listing
+Options -Indexes
+
+# Block direct web access to sensitive config, SQL, and Docker files
+<FilesMatch "^(secrets\.php|secrets\.example\.php|env\.php|db\.php|grocify\.sql|Dockerfile|\.dockerignore|\.htaccess|composer\.json)$">
+    Require all denied
+</FilesMatch>

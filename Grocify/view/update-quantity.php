@@ -2,8 +2,13 @@
 session_start();
 require '../config/db.php';
 
-$id = $_POST['id'];
-$newQty = floatval($_POST['quantity']);
+if (!isset($_SESSION['user_id'])) {
+    http_response_code(403);
+    exit('Unauthorized');
+}
+
+$id = intval($_POST['id'] ?? 0);
+$newQty = floatval($_POST['quantity'] ?? 0);
 $user_id = $_SESSION['user_id'];
 
 // Get previous quantity and unit

@@ -2,8 +2,8 @@
 session_start();
 require_once '../config/db.php';
 
-if (!isset($_SESSION['reset_email']) || !$_SESSION['otp_verified']) {
-    header("Location: forgot-password.php");
+if (!isset($_SESSION['reset_email']) || empty($_SESSION['otp_verified'])) {
+    header("Location: forgot_password.php");
     exit;
 }
 

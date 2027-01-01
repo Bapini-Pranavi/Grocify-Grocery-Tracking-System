@@ -1,110 +1,27 @@
--- phpMyAdmin SQL Dump
--- version 5.2.1
--- https://www.phpmyadmin.net/
---
--- Host: localhost
--- Generation Time: Jul 11, 2025 at 03:50 PM
--- Server version: 10.4.28-MariaDB
--- PHP Version: 8.2.4
+-- Grocify Database Schema & Demo Seed
+-- Compatible with MySQL 8+, MariaDB 10.4+, and TiDB Cloud Serverless.
+-- Warning: Running this script recreates the tables and resets demo data.
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
 SET time_zone = "+00:00";
-
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
 /*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
 /*!40101 SET NAMES utf8mb4 */;
 
---
--- Database: `grocify`
---
+-- Drop in reverse foreign-key order for clean re-imports
+DROP TABLE IF EXISTS `grocery_logs`;
+DROP TABLE IF EXISTS `groceries`;
+DROP TABLE IF EXISTS `users`;
 
 -- --------------------------------------------------------
-
---
--- Table structure for table `groceries`
---
-
-CREATE TABLE `groceries` (
-  `id` int(11) NOT NULL,
-  `user_id` int(11) NOT NULL,
-  `name` varchar(100) NOT NULL,
-  `unit` varchar(20) NOT NULL,
-  `current_quantity` float NOT NULL DEFAULT 0,
-  `low_limit` float NOT NULL DEFAULT 0,
-  `created_at` datetime DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `groceries`
---
-
-INSERT INTO `groceries` (`id`, `user_id`, `name`, `unit`, `current_quantity`, `low_limit`, `created_at`) VALUES
-(1, 1, 'Tomatoes', 'kg', 4, 0.5, '2025-07-11 16:46:00'),
-(2, 1, 'Potatoes', 'pieces', 10, 2, '2025-07-11 16:47:58'),
-(4, 1, 'Heritage Milk', 'litre', 0.1, 1, '2025-07-11 17:06:20'),
-(5, 2, 'Egg', 'pieces', 8, 3, '2025-07-11 19:12:05');
-
--- --------------------------------------------------------
-
---
--- Table structure for table `grocery_logs`
---
-
-CREATE TABLE `grocery_logs` (
-  `id` int(11) NOT NULL,
-  `user_id` int(11) NOT NULL,
-  `grocery_id` int(11) NOT NULL,
-  `action` enum('edit','usage','delete') NOT NULL,
-  `previous_quantity` float DEFAULT NULL,
-  `new_quantity` float DEFAULT NULL,
-  `remarks` text DEFAULT NULL,
-  `log_time` datetime DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
---
--- Dumping data for table `grocery_logs`
---
-
-INSERT INTO `grocery_logs` (`id`, `user_id`, `grocery_id`, `action`, `previous_quantity`, `new_quantity`, `remarks`, `log_time`) VALUES
-(1, 1, 1, 'edit', 0, 5, 'Bought 5kg (initial)', '2025-07-11 16:46:00'),
-(2, 1, 1, 'usage', 5, 4, 'Used 1 kg', '2025-07-11 16:46:31'),
-(3, 1, 1, 'edit', 4, 3, 'Used 1 kg', '2025-07-11 16:46:51'),
-(4, 1, 1, 'edit', 3, 4, 'Bought 1 kg', '2025-07-11 16:46:59'),
-(5, 1, 1, 'edit', 4, 4, 'Updated grocery details', '2025-07-11 16:47:18'),
-(6, 1, 2, 'edit', 0, 10, 'Bought 10pieces (initial)', '2025-07-11 16:47:58'),
-(7, 1, 3, 'edit', 0, 1, 'Bought 1litre (initial)', '2025-07-11 16:59:51'),
-(8, 1, 4, 'edit', 0, 1, 'Bought 1litre (initial)', '2025-07-11 17:06:20'),
-(9, 1, 4, 'usage', 1, 0.7, 'Used 0.3 litre', '2025-07-11 17:06:52'),
-(10, 1, 4, 'usage', 0.7, 0.6, 'Used 0.1 litre', '2025-07-11 17:07:16'),
-(11, 1, 4, 'usage', 0.6, 0.5, 'Used 0.1 litre', '2025-07-11 17:07:33'),
-(12, 1, 4, 'edit', 0.5, 1, 'Bought 0.5 litre', '2025-07-11 17:07:48'),
-(13, 1, 4, 'usage', 1, 0.5, 'Used 0.5 litre', '2025-07-11 17:30:09'),
-(14, 1, 4, 'edit', 0.5, 0.7, 'Bought 0.2 litre', '2025-07-11 17:31:43'),
-(15, 2, 5, 'edit', 0, 8, 'Bought 8pieces (initial)', '2025-07-11 19:12:05'),
-(16, 2, 5, 'edit', 8, 7, 'Used 1 pieces', '2025-07-11 19:12:19'),
-(17, 2, 5, 'usage', 7, 6, 'Used 1 pieces', '2025-07-11 19:12:22'),
-(18, 2, 5, 'edit', 6, 8, 'Bought 2 pieces', '2025-07-11 19:12:42'),
-(19, 1, 4, 'edit', 0.7, 10, 'Bought 9.3 litre', '2025-07-11 19:17:40'),
-(20, 1, 4, 'edit', 10, 10, 'Updated grocery details', '2025-07-11 19:18:10'),
-(21, 1, 4, 'edit', 10, 11, 'Bought 1 litre', '2025-07-11 19:18:22'),
-(22, 1, 4, 'usage', 11, 4, 'Used 7 litre', '2025-07-11 19:18:35'),
-(23, 1, 4, 'edit', 4, 9.8, 'Bought 5.8 litre', '2025-07-11 19:18:49'),
-(24, 1, 4, 'edit', 9.8, 10, 'Bought 0.2 litre', '2025-07-11 19:19:09'),
-(25, 1, 4, 'edit', 10, 10, 'Updated grocery details', '2025-07-11 19:19:18'),
-(26, 1, 4, 'usage', 10, 1.1, 'Used 8.9 litre', '2025-07-11 19:19:28'),
-(27, 1, 4, 'usage', 1.1, 0.1, 'Used 1 litre', '2025-07-11 19:19:43');
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `users`
---
+-- --------------------------------------------------------
 
 CREATE TABLE `users` (
-  `id` int(11) NOT NULL,
+  `id` int(11) NOT NULL AUTO_INCREMENT,
   `name` varchar(100) NOT NULL,
   `email` varchar(100) NOT NULL,
   `phone` varchar(20) NOT NULL,
@@ -112,73 +29,93 @@ CREATE TABLE `users` (
   `otp` varchar(6) DEFAULT NULL,
   `otp_expiry` datetime DEFAULT NULL,
   `is_verified` tinyint(1) DEFAULT 0,
-  `created_at` datetime DEFAULT current_timestamp()
+  `created_at` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `email` (`email`),
+  UNIQUE KEY `phone` (`phone`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Dumping data for table `users`
---
-
+-- Fictional demo account
+-- Login email:    demo@grocify.app
+-- Login password: DemoUser@2026
 INSERT INTO `users` (`id`, `name`, `email`, `phone`, `password`, `otp`, `otp_expiry`, `is_verified`, `created_at`) VALUES
-(1, 'Nithya', 'nithyapriya411@gmail.com', '9059444273', '$2y$10$Nx7KYBwBOpgvKsRRkeD4F.yZNNjZ7SwjEyiB/MhE67QlBbH0klQ0O', NULL, NULL, 1, '2025-07-09 23:25:52'),
-(2, 'Niveditha', 'bandarinivedhitha@gmail.com', '9059444173', '$2y$10$5ipRO.7RXZwtHA2s96o55ejyahPInY38TavtmPUxm9BPL/BY8WMKO', NULL, NULL, 1, '2025-07-11 18:56:45');
+(1, 'Demo User', 'demo@grocify.app', '5550100123', '$2y$10$id00yCoQ8ABN14ueVvjAk..ZR5u69qz8VaPothal9dl2kWxzD0m1W', NULL, NULL, 1, DATE_SUB(NOW(), INTERVAL 14 DAY));
 
---
--- Indexes for dumped tables
---
+-- --------------------------------------------------------
+-- Table structure for table `groceries`
+-- --------------------------------------------------------
 
---
--- Indexes for table `groceries`
---
-ALTER TABLE `groceries`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `user_id` (`user_id`,`name`);
+CREATE TABLE `groceries` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL,
+  `name` varchar(100) NOT NULL,
+  `unit` varchar(20) NOT NULL,
+  `current_quantity` float NOT NULL DEFAULT 0,
+  `low_limit` float NOT NULL DEFAULT 0,
+  `created_at` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `user_id` (`user_id`, `name`),
+  CONSTRAINT `groceries_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- Indexes for table `grocery_logs`
---
-ALTER TABLE `grocery_logs`
-  ADD PRIMARY KEY (`id`);
+-- Preloaded demo groceries (Whole Milk, Eggs, and Olive Oil are below low_limit to trigger alerts)
+INSERT INTO `groceries` (`id`, `user_id`, `name`, `unit`, `current_quantity`, `low_limit`, `created_at`) VALUES
+(1, 1, 'Whole Milk', 'litre', 0.5, 1.5, DATE_SUB(NOW(), INTERVAL 9 DAY)),
+(2, 1, 'Eggs', 'pieces', 3, 6, DATE_SUB(NOW(), INTERVAL 10 DAY)),
+(3, 1, 'Olive Oil', 'litre', 0.25, 0.5, DATE_SUB(NOW(), INTERVAL 9 DAY)),
+(4, 1, 'Tomatoes', 'kg', 2.5, 1, DATE_SUB(NOW(), INTERVAL 8 DAY)),
+(5, 1, 'Basmati Rice', 'kg', 4.5, 1.5, DATE_SUB(NOW(), INTERVAL 10 DAY)),
+(6, 1, 'Greek Yogurt', 'kg', 1.2, 0.5, DATE_SUB(NOW(), INTERVAL 7 DAY)),
+(7, 1, 'Apples', 'pieces', 8, 3, DATE_SUB(NOW(), INTERVAL 8 DAY)),
+(8, 1, 'Rolled Oats', 'kg', 1.5, 0.5, DATE_SUB(NOW(), INTERVAL 6 DAY)),
+(9, 1, 'Chicken Breast', 'kg', 1.75, 0.75, DATE_SUB(NOW(), INTERVAL 5 DAY));
 
---
--- Indexes for table `users`
---
-ALTER TABLE `users`
-  ADD PRIMARY KEY (`id`),
-  ADD UNIQUE KEY `email` (`email`),
-  ADD UNIQUE KEY `phone` (`phone`);
+-- --------------------------------------------------------
+-- Table structure for table `grocery_logs`
+-- --------------------------------------------------------
 
---
--- AUTO_INCREMENT for dumped tables
---
+CREATE TABLE `grocery_logs` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `user_id` int(11) NOT NULL,
+  `grocery_id` int(11) NOT NULL,
+  `action` enum('edit','usage','delete') NOT NULL,
+  `previous_quantity` float DEFAULT NULL,
+  `new_quantity` float DEFAULT NULL,
+  `remarks` text DEFAULT NULL,
+  `log_time` datetime DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
---
--- AUTO_INCREMENT for table `groceries`
---
-ALTER TABLE `groceries`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+-- 10 days of relative purchase and usage logs so reports and Chart.js populate immediately
+INSERT INTO `grocery_logs` (`user_id`, `grocery_id`, `action`, `previous_quantity`, `new_quantity`, `remarks`, `log_time`) VALUES
+(1, 2, 'edit', 0, 12, 'Bought 12 pieces (initial)', DATE_SUB(NOW(), INTERVAL 10 DAY)),
+(1, 5, 'edit', 0, 5, 'Bought 5 kg (initial)', DATE_SUB(NOW(), INTERVAL 10 DAY)),
+(1, 1, 'edit', 0, 2, 'Bought 2 litre (initial)', DATE_SUB(NOW(), INTERVAL 9 DAY)),
+(1, 3, 'edit', 0, 1, 'Bought 1 litre (initial)', DATE_SUB(NOW(), INTERVAL 9 DAY)),
+(1, 4, 'edit', 0, 3, 'Bought 3 kg (initial)', DATE_SUB(NOW(), INTERVAL 8 DAY)),
+(1, 7, 'edit', 0, 10, 'Bought 10 pieces (initial)', DATE_SUB(NOW(), INTERVAL 8 DAY)),
+(1, 2, 'usage', 12, 8, 'Used 4 pieces', DATE_SUB(NOW(), INTERVAL 7 DAY)),
+(1, 6, 'edit', 0, 2, 'Bought 2 kg (initial)', DATE_SUB(NOW(), INTERVAL 7 DAY)),
+(1, 1, 'usage', 2, 1.25, 'Used 0.75 litre', DATE_SUB(NOW(), INTERVAL 6 DAY)),
+(1, 8, 'edit', 0, 2, 'Bought 2 kg (initial)', DATE_SUB(NOW(), INTERVAL 6 DAY)),
+(1, 3, 'usage', 1, 0.6, 'Used 0.4 litre', DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(1, 4, 'usage', 3, 1.5, 'Used 1.5 kg', DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(1, 7, 'usage', 10, 6, 'Used 4 pieces', DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(1, 9, 'edit', 0, 2.5, 'Bought 2.5 kg (initial)', DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(1, 2, 'usage', 8, 5, 'Used 3 pieces', DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(1, 5, 'usage', 5, 4.5, 'Used 0.5 kg', DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(1, 1, 'edit', 1.25, 2, 'Bought 0.75 litre', DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(1, 6, 'usage', 2, 1.2, 'Used 0.8 kg', DATE_SUB(NOW(), INTERVAL 3 DAY)),
+(1, 3, 'usage', 0.6, 0.25, 'Used 0.35 litre', DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(1, 4, 'edit', 1.5, 3, 'Bought 1.5 kg', DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(1, 7, 'edit', 6, 10, 'Bought 4 pieces', DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(1, 8, 'usage', 2, 1.5, 'Used 0.5 kg', DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(1, 9, 'usage', 2.5, 1.75, 'Used 0.75 kg', DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(1, 1, 'usage', 2, 0.5, 'Used 1.5 litre', DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(1, 2, 'usage', 5, 3, 'Used 2 pieces', DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(1, 4, 'usage', 3, 2.5, 'Used 0.5 kg', DATE_SUB(NOW(), INTERVAL 1 DAY)),
+(1, 7, 'usage', 10, 8, 'Used 2 pieces', DATE_SUB(NOW(), INTERVAL 1 DAY));
 
---
--- AUTO_INCREMENT for table `grocery_logs`
---
-ALTER TABLE `grocery_logs`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=28;
-
---
--- AUTO_INCREMENT for table `users`
---
-ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
-
---
--- Constraints for dumped tables
---
-
---
--- Constraints for table `groceries`
---
-ALTER TABLE `groceries`
-  ADD CONSTRAINT `groceries_ibfk_1` FOREIGN KEY (`user_id`) REFERENCES `users` (`id`) ON DELETE CASCADE;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

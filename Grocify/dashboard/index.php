@@ -1,16 +1,18 @@
 <?php
-
-error_reporting(E_ALL);        
-ini_set('display_errors', 1);  
 session_start();
 
-require '../config/db.php'; // or adjust path if needed
+if (!isset($_SESSION['user_id'])) {
+    header("Location: ../auth/login.php");
+    exit();
+}
+
+require '../config/db.php';
 
 $userId = $_SESSION['user_id'];
 
 $lowStockItems = [];
 
-$stmt = $conn->prepare("SELECT name, current_quantity, low_limit FROM groceries WHERE user_id = ? AND current_quantity <= low_limit");
+$stmt = $conn->prepare("SELECT name, unit, current_quantity, low_limit FROM groceries WHERE user_id = ? AND current_quantity <= low_limit");
 $stmt->bind_param("i", $userId);
 $stmt->execute();
 
@@ -18,18 +20,13 @@ $result = $stmt->get_result();
 while ($row = $result->fetch_assoc()) {
     $lowStockItems[] = $row;
 }
-
-
-if (!isset($_SESSION['user_id'])) {
-    header("Location: ../auth/login.php");
-    exit();
-}
 ?>
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Grocify Dashboard</title>
     <link rel="stylesheet" href="dashboard.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -41,12 +38,12 @@ if (!isset($_SESSION['user_id'])) {
 <header class="header">
     <a href="../dashboard/index.php" class="logo">🛒 Grocify</a>
     <div class="user-dropdown" id="userDropdown">
-    <span class="user-icon" id="userIcon">👤 <?php echo $_SESSION['name'] ?? 'User'; ?></span>
+    <span class="user-icon" id="userIcon">👤 <?= htmlspecialchars($_SESSION['name'] ?? 'User') ?></span>
     <div class="dropdown" id="dropdownMenu">
         <a href="../dashboard/index.php">🏠 Dashboard</a>
-        <a href="../view/view-groceries.php" target="_blank">📦 Update Groceries</a>
-        <a href="../stock/add.php" target="_blank">📦 Add a New Grocery</a>
-        <a href="../stats/stats.php" target="_blank">📊 View Stats</a>
+        <a href="../view/view-groceries.php">📦 Update Groceries</a>
+        <a href="../stock/add.php">📦 Add a New Grocery</a>
+        <a href="../stats/stats.php">📊 View Stats</a>
         <a href="../auth/logout.php">🚪 Logout</a>
     </div>
 </div>
@@ -55,7 +52,7 @@ if (!isset($_SESSION['user_id'])) {
 
 <main>
     <div class="dashboard-container">
-        <h1>Welcome to Grocify, <?php echo $_SESSION['name'] ?? 'User'; ?> 👋</h1>
+        <h1>Welcome to Grocify, <?= htmlspecialchars($_SESSION['name'] ?? 'User') ?> 👋</h1>
 
         <div class="alert-section <?php echo empty($lowStockItems) ? 'ok' : 'warning'; ?>">
     <h3><?php echo empty($lowStockItems) ? "🎉 You're all set!" : '🚨 Low Stock Alerts'; ?></h3>
@@ -68,7 +65,7 @@ if (!isset($_SESSION['user_id'])) {
             <?php foreach ($lowStockItems as $item): ?>
                 <li>
                     🔴 <strong><?= htmlspecialchars($item['name']) ?></strong> – 
-                    <?= $item['current_quantity'] ?> <?= $item['unit'] ?? '' ?> (Limit: <?= $item['low_limit'] ?>)
+                    <?= htmlspecialchars((string) $item['current_quantity']) ?> <?= htmlspecialchars($item['unit'] ?? '') ?> (Limit: <?= htmlspecialchars((string) $item['low_limit']) ?>)
                 </li>
             <?php endforeach; ?>
         </ul>
@@ -78,11 +75,11 @@ if (!isset($_SESSION['user_id'])) {
 
 
         <div class="main-actions">
-            <button onclick="window.open('../stock/add.php', '_blank')">🆕 Add Grocery Item</button>
-            <button onclick="window.open('../view/view-groceries.php', '_blank')">✏️ Update Groceries</button>
-            <button onclick="window.open('../stats/daywise.php', '_blank')">📅 Daily Usage Report</button>
-            <button onclick="window.open('../stats/monthwise.php', '_blank')">📈 Monthly Summar</button>
-            <button onclick="window.open('../stats/stats.php', '_blank')">📊 Full Statistics</button>
+            <button onclick="window.location.href='../stock/add.php'">🆕 Add Grocery Item</button>
+            <button onclick="window.location.href='../view/view-groceries.php'">✏️ Update Groceries</button>
+            <button onclick="window.location.href='../stats/daywise.php'">📅 Daily Usage Report</button>
+            <button onclick="window.location.href='../stats/monthwise.php'">📈 Monthly Summary</button>
+            <button onclick="window.location.href='../stats/stats.php'">📊 Full Statistics</button>
         </div>
     </div>
 </main>

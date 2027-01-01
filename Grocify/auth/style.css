@@ -118,3 +118,82 @@ body {
   border-radius: 6px;
   font-size: 0.95em;
 }
+
+/* Demo account controls & notice */
+.demo-section {
+  margin-top: 18px;
+}
+
+.demo-divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: #777;
+  font-size: 0.8rem;
+  margin-bottom: 12px;
+}
+
+.demo-divider::before,
+.demo-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #ddd;
+}
+
+.demo-divider span {
+  padding: 0 10px;
+}
+
+.auth-box button.demo-btn {
+  background-color: #ffffff;
+  color: #4c4cff;
+  border: 1.5px solid #4c4cff;
+}
+
+.auth-box button.demo-btn:hover {
+  background-color: #f0f0ff;
+}
+
+.demo-hint {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 0.78rem;
+  color: #555;
+}
+
+.demo-hint code {
+  background: #f2f2f7;
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 0.76rem;
+}
+
+.demo-notice {
+  text-align: center;
+  padding: 12px;
+  background-color: #eef4ff;
+  color: #1f3b73;
+  border: 1px solid #b8d0ff;
+  margin-bottom: 18px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.demo-notice a {
+  display: inline-block;
+  margin-top: 6px;
+  color: #4c4cff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.demo-notice a:hover {
+  text-decoration: underline;
+}
+
+.auth-box button.btn-disabled,
+.auth-box button.btn-disabled:hover {
+  background-color: #a8a8d8;
+  cursor: not-allowed;
+}

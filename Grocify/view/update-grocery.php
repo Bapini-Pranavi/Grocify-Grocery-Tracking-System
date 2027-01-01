@@ -2,11 +2,16 @@
 session_start();
 require '../config/db.php';
 
-$id = $_POST['id'];
-$name = $_POST['name'];
-$unit = $_POST['unit'];
-$quantity = floatval($_POST['quantity']);
-$low_limit = $_POST['low_limit'];
+if (!isset($_SESSION['user_id'])) {
+    http_response_code(403);
+    exit('Unauthorized');
+}
+
+$id = intval($_POST['id'] ?? 0);
+$name = trim($_POST['name'] ?? '');
+$unit = trim($_POST['unit'] ?? '');
+$quantity = floatval($_POST['quantity'] ?? 0);
+$low_limit = floatval($_POST['low_limit'] ?? 0);
 $user_id = $_SESSION['user_id'];
 
 // Fetch previous quantity before update

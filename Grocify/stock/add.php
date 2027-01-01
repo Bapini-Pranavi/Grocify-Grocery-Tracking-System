@@ -41,8 +41,8 @@ if (isset($_POST['add'])) {
 
                 // Insert log entry
                 $logStmt = $conn->prepare("INSERT INTO grocery_logs (user_id, grocery_id, action, previous_quantity, new_quantity, remarks) VALUES (?, ?, 'edit', 0, ?, ?)");
-                $remarks = 'Bought ' . $qty . $unit . ' (initial)';
-                $logStmt->bind_param("iiis", $user_id, $grocery_id, $qty, $remarks);
+                $remarks = 'Bought ' . $qty . ' ' . $unit . ' (initial)';
+                $logStmt->bind_param("iids", $user_id, $grocery_id, $qty, $remarks);
                 $logStmt->execute();
 
                 // Redirect to avoid form resubmission alert
@@ -82,8 +82,8 @@ while ($row = $result->fetch_assoc()) {
 <div class="add-form">
     <h2>➕ Add Grocery</h2>
 
-    <?php if ($error) echo "<p class='error'>$error</p>"; ?>
-    <?php if ($success) echo "<p class='success'>$success</p>"; ?>
+    <?php if ($error) echo "<p class='error'>" . htmlspecialchars($error) . "</p>"; ?>
+    <?php if ($success) echo "<p class='success'>" . htmlspecialchars($success) . "</p>"; ?>
 
     <form method="POST">
         <input type="text" name="name" placeholder="Grocery Name (e.g. Basmati Rice)" required>
@@ -115,8 +115,8 @@ while ($row = $result->fetch_assoc()) {
             <?php foreach ($groceries as $g): ?>
                 <tr>
                     <td><?= htmlspecialchars($g['name']) ?></td>
-                    <td><?= $g['current_quantity'] . ' ' . $g['unit'] ?></td>
-                    <td><?= $g['low_limit'] . ' ' . $g['unit'] ?></td>
+                    <td><?= htmlspecialchars((string) $g['current_quantity']) . ' ' . htmlspecialchars($g['unit']) ?></td>
+                    <td><?= htmlspecialchars((string) $g['low_limit']) . ' ' . htmlspecialchars($g['unit']) ?></td>
                 </tr>
             <?php endforeach; ?>
         </table>

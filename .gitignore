@@ -1,0 +1,12 @@
+# Local secrets (never commit real credentials)
+Grocify/config/secrets.php
+.env
+Grocify/.env
+
+# OS / editor metadata
+.DS_Store
+**/.DS_Store
+Thumbs.db
+
+# Logs
+*.log

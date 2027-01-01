@@ -1,0 +1,11 @@
+.DS_Store
+**/.DS_Store
+.git
+config/secrets.php
+grocify.sql
+*.log
+PHPMailer/README.md
+PHPMailer/SECURITY.md
+PHPMailer/COMMITMENT
+PHPMailer/SMTPUTF8.md
+PHPMailer/language/
